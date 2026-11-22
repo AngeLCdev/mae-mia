@@ -171,3 +171,9 @@ export function computeStandings(
 export function createTeamId(): string {
 	return `t-${Math.random().toString(36).slice(2, 9)}`;
 }
+
+/** True cuando hay calendario y todos los partidos tienen resultado. */
+export function isTournamentComplete(rounds: Round[]): boolean {
+	if (rounds.length === 0) return false;
+	return rounds.every((round) => round.matches.every((match) => match.result !== null));
+}

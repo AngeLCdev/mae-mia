@@ -5,6 +5,8 @@
 
 	let configOpen = $state(false);
 	let roundIndex = $state(0);
+	let exporting = $state(false);
+	let exportError = $state('');
 
 	const hasSchedule = $derived(americanos.rounds.length > 0);
 	const activeRoundIndex = $derived(
@@ -81,6 +83,27 @@
 
 	function onKeydown(event: KeyboardEvent) {
 		if (event.key === 'Escape' && configOpen) closeConfig();
+	}
+
+	async function exportPdf() {
+		if (!americanos.isComplete || exporting) return;
+		exporting = true;
+		exportError = '';
+		try {
+			if (!americanos.standingsRevealed) americanos.revealStandings();
+			const { exportAmericanosPdf } = await import('#lib/americanos/exportPdf');
+			await exportAmericanosPdf({
+				teams: americanos.teams,
+				rounds: americanos.rounds,
+				rankingMode: americanos.rankingMode,
+				totalMinutes: americanos.totalMinutes
+			});
+		} catch (error) {
+			console.error(error);
+			exportError = 'No se pudo generar el PDF. Inténtalo de nuevo.';
+		} finally {
+			exporting = false;
+		}
 	}
 </script>
 
@@ -322,6 +345,23 @@
 				<p class="locked">Clasificación oculta hasta el final. Guarda resultados con normalidad.</p>
 			{/if}
 		</section>
+
+		{#if americanos.isComplete}
+			<section class="block export-block">
+				<p class="done-msg">Americano terminado</p>
+				<button
+					type="button"
+					class="primary-btn"
+					onclick={exportPdf}
+					disabled={exporting}
+				>
+					{exporting ? 'Generando PDF…' : 'Exportar PDF'}
+				</button>
+				{#if exportError}
+					<p class="export-error" role="alert">{exportError}</p>
+				{/if}
+			</section>
+		{/if}
 	{/if}
 </main>
 
@@ -707,6 +747,29 @@
 		border-radius: 0.85rem;
 		background: rgb(15 61 62 / 0.06);
 		text-align: center;
+	}
+
+	.export-block {
+		align-items: stretch;
+		padding-bottom: 1rem;
+	}
+
+	.done-msg {
+		margin: 0;
+		text-align: center;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 1.15rem;
+		letter-spacing: -0.02em;
+		color: var(--color-teal);
+	}
+
+	.export-error {
+		margin: 0;
+		text-align: center;
+		color: #9b2c2c;
+		font-weight: 600;
+		font-size: 0.9rem;
 	}
 
 	.backdrop {

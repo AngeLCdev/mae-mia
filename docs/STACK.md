@@ -36,6 +36,7 @@ Herramientas personales/familiares en el móvil. El primer uso real: **sustituir
 2. Defines tiempo total; se muestra la duración de cada partido (tiempo ÷ jornadas).
 3. Calendario todos contra todos, jornadas de una en una; resultados por juegos.
 4. Configuración pasa al engranaje tras generar; clasificación oculta hasta revelar.
+5. Al terminar todos los partidos, se puede exportar clasificación y resultados a PDF.
 
 ## Por qué no otras opciones
 

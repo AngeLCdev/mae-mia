@@ -3,6 +3,7 @@ import {
 	buildRounds,
 	computeStandings,
 	createTeamId,
+	isTournamentComplete,
 	minutesPerRound,
 	type MatchResult,
 	type RankingMode,
@@ -56,6 +57,10 @@ class AmericanosGame {
 
 	get teamMap(): Map<string, Team> {
 		return new Map(this.teams.map((t) => [t.id, t]));
+	}
+
+	get isComplete(): boolean {
+		return isTournamentComplete(this.rounds);
 	}
 
 	#apply(saved: Persisted): void {
