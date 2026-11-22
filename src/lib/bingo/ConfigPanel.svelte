@@ -100,6 +100,15 @@
 					/>
 					<span>Decir también los dígitos</span>
 				</label>
+				<label class="toggle">
+					<input
+						type="checkbox"
+						checked={bingo.announceRhymes}
+						disabled={!bingo.voiceEnabled}
+						onchange={(e) => bingo.setAnnounceRhymes(e.currentTarget.checked)}
+					/>
+					<span>Decir rimas</span>
+				</label>
 			</section>
 		</div>
 	</div>

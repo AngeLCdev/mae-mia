@@ -22,6 +22,7 @@ Herramientas personales/familiares en el móvil. El primer uso real: **sustituir
 1. Sacas bolas al azar **1–90** sin repetición.
 2. Ves las **últimas 3** bolas y el **tablero** (salidas vs pendientes).
 3. La voz dice el número en español y sus dígitos (`25` → «veinticinco, dos, cinco»).
+4. Opcional en configuración: rimas familiares (`25` → «Navidad, veinticinco, dos, cinco»).
 4. Deshacer / reiniciar / configurar. Persistencia en `localStorage`.
 
 ### Sorteo (`/sorteo`)

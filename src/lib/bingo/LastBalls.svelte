@@ -1,8 +1,15 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
 	import { scale } from 'svelte/transition';
+	import { rhymeFor } from './rhymes';
 
-	let { balls }: { balls: number[] } = $props();
+	let {
+		balls,
+		showRhymes = false
+	}: {
+		balls: number[];
+		showRhymes?: boolean;
+	} = $props();
 </script>
 
 <div class="last-balls" aria-live="polite" aria-atomic="true">
@@ -11,6 +18,7 @@
 	{:else}
 		<ul class="row">
 			{#each balls as n, i (n)}
+				{@const rhyme = showRhymes ? rhymeFor(n) : null}
 				<li
 					class={['slot', i === 0 && 'current', i > 0 && 'prev']}
 					animate:flip={{ duration: 320 }}
@@ -22,8 +30,10 @@
 							<span class="num">{n}</span>
 						</span>
 					</span>
-					<span class="sr-only">Bola {n}</span>
-					{#if i === 0}
+					<span class="sr-only">Bola {n}{rhyme ? `, ${rhyme}` : ''}</span>
+					{#if i === 0 && rhyme}
+						<span class="rhyme">{rhyme}</span>
+					{:else if i === 0}
 						<span class="label">Actual</span>
 					{:else if i === 1}
 						<span class="label">Anterior</span>
@@ -170,6 +180,16 @@
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		color: var(--color-ink-muted);
+	}
+
+	.rhyme {
+		max-width: 9.5rem;
+		text-align: center;
+		font-family: var(--font-body);
+		font-size: 0.85rem;
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--color-teal);
 	}
 
 	.sr-only {

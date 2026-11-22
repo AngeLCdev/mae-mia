@@ -40,7 +40,7 @@
 
 <main class="page-shell">
 	<section class="hero">
-		<LastBalls balls={bingo.lastThree} />
+		<LastBalls balls={bingo.lastThree} showRhymes={bingo.announceRhymes} />
 
 		<div class="cta">
 			<button
