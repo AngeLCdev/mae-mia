@@ -16,9 +16,13 @@
 					animate:flip={{ duration: 320 }}
 					in:scale={{ duration: 380, start: 0.55, opacity: 0 }}
 				>
-					<span class="ball">
-						<span class="num">{n}</span>
+					<span class="ball" aria-hidden="true">
+						<span class="shine"></span>
+						<span class="disc">
+							<span class="num">{n}</span>
+						</span>
 					</span>
+					<span class="sr-only">Bola {n}</span>
 					{#if i === 0}
 						<span class="label">Actual</span>
 					{:else if i === 1}
@@ -62,31 +66,84 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.4rem;
+		gap: 0.45rem;
 		will-change: transform;
 	}
 
 	.ball {
+		position: relative;
 		display: grid;
 		place-items: center;
-		border-radius: var(--radius-ball);
-		aspect-ratio: 1;
+		width: var(--ball-size);
+		height: var(--ball-size);
+		border-radius: 50%;
+		isolation: isolate;
+		overflow: hidden;
+		box-shadow:
+			inset 0 -0.18em 0.35em rgb(0 0 0 / 0.28),
+			inset 0 0.18em 0.28em rgb(255 255 255 / 0.22),
+			0 0.35em 0.85em rgb(15 61 62 / 0.28);
+	}
+
+	.ball::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: radial-gradient(
+			circle at 30% 24%,
+			rgb(255 255 255 / 0.42) 0%,
+			transparent 42%
+		);
+		pointer-events: none;
+		z-index: 1;
+	}
+
+	.shine {
+		position: absolute;
+		top: 12%;
+		left: 18%;
+		width: 28%;
+		height: 18%;
+		border-radius: 50%;
+		background: rgb(255 255 255 / 0.55);
+		filter: blur(0.5px);
+		transform: rotate(-18deg);
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	.disc {
+		position: relative;
+		z-index: 3;
+		display: grid;
+		place-items: center;
+		width: 58%;
+		height: 58%;
+		border-radius: 50%;
+		background: radial-gradient(circle at 40% 35%, #ffffff 0%, #f2f6f7 70%, #d7e0e3 100%);
+		box-shadow:
+			inset 0 0.05em 0.12em rgb(255 255 255 / 0.9),
+			inset 0 -0.08em 0.16em rgb(15 61 62 / 0.18),
+			0 0.05em 0.12em rgb(0 0 0 / 0.12);
+	}
+
+	.current {
+		--ball-size: clamp(6.75rem, 30vw, 8.75rem);
 	}
 
 	.current .ball {
-		width: clamp(6.5rem, 28vw, 8.5rem);
-		height: clamp(6.5rem, 28vw, 8.5rem);
-		background: radial-gradient(circle at 32% 28%, #ff8a7a, var(--color-coral) 55%, var(--color-coral-deep));
-		box-shadow: var(--shadow-ball);
-		color: var(--color-cream);
+		background:
+			radial-gradient(circle at 32% 26%, #ff9a8c 0%, var(--color-coral) 48%, var(--color-coral-deep) 100%);
+	}
+
+	.prev {
+		--ball-size: clamp(3.85rem, 16vw, 4.85rem);
 	}
 
 	.prev .ball {
-		width: clamp(3.75rem, 16vw, 4.75rem);
-		height: clamp(3.75rem, 16vw, 4.75rem);
-		background: radial-gradient(circle at 30% 25%, var(--color-teal-mid), var(--color-teal));
-		color: var(--color-paper);
-		opacity: 0.92;
+		background:
+			radial-gradient(circle at 32% 26%, #2f6d6e 0%, var(--color-teal) 52%, var(--color-teal-deep) 100%);
 	}
 
 	.num {
@@ -95,14 +152,15 @@
 		font-optical-sizing: auto;
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
+		color: var(--color-teal-deep);
 	}
 
 	.current .num {
-		font-size: clamp(2.5rem, 12vw, 3.5rem);
+		font-size: clamp(1.85rem, 9vw, 2.65rem);
 	}
 
 	.prev .num {
-		font-size: clamp(1.35rem, 6vw, 1.85rem);
+		font-size: clamp(1.05rem, 4.8vw, 1.4rem);
 	}
 
 	.label {
@@ -112,6 +170,18 @@
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		color: var(--color-ink-muted);
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
 	}
 
 	@media (min-width: 480px) {
