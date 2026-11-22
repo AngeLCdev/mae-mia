@@ -30,6 +30,13 @@ Herramientas personales/familiares en el móvil. El primer uso real: **sustituir
 2. Sorteas ganadores únicos del rango.
 3. Persistencia en `localStorage`.
 
+### Americanos de pádel (`/americanos`) — por parejas
+
+1. Añades parejas (par o impar; si es impar, una descansa por jornada).
+2. Defines tiempo total y se reparte entre jornadas.
+3. Calendario todos contra todos; se guardan resultados por juegos.
+4. Clasificación por puntos (3/1/0) o por juegos; permanece oculta hasta revelar.
+
 ## Por qué no otras opciones
 
 | Opción | Motivo de descarte (ahora) |

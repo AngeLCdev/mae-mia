@@ -17,6 +17,10 @@
 			<span class="app-name">Sorteo</span>
 			<span class="app-desc">Elegir ganadores de un rango</span>
 		</a>
+		<a class="app-link" href="/americanos">
+			<span class="app-name">Americanos</span>
+			<span class="app-desc">Pádel por parejas, todos contra todos</span>
+		</a>
 	</nav>
 </main>
 
