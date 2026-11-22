@@ -28,6 +28,13 @@
 		>
 			Sorteo
 		</a>
+		<a
+			class={['nav-link', path.startsWith('/americanos') && 'active']}
+			href="/americanos"
+			aria-current={path.startsWith('/americanos') ? 'page' : undefined}
+		>
+			Pádel
+		</a>
 		{#if children}
 			{@render children()}
 		{/if}
@@ -67,11 +74,11 @@
 	}
 
 	.nav-link {
-		padding: 0.45rem 0.7rem;
+		padding: 0.4rem 0.55rem;
 		border-radius: 0.65rem;
 		font-family: var(--font-body);
 		font-weight: 700;
-		font-size: 0.95rem;
+		font-size: 0.88rem;
 		color: var(--color-teal);
 		text-decoration: none;
 		opacity: 0.7;
