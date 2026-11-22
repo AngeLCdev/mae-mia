@@ -15,13 +15,20 @@ Herramientas personales/familiares en el móvil. El primer uso real: **sustituir
 | Datos / Auth / Live | **No** | No hay servidores de partida ni usuarios |
 | Despliegue | **Estático** (Cloudflare Pages, GitHub Pages o Vercel) | Un enlace o PWA instalada |
 
-## Bingo v1 (implementado)
+## Mini-apps
+
+### Bingo (`/bingo`)
 
 1. Sacas bolas al azar **1–90** sin repetición.
-2. Ves las **últimas 3** bolas, el contador y el **tablero** (salidas vs pendientes).
+2. Ves las **últimas 3** bolas y el **tablero** (salidas vs pendientes).
 3. La voz dice el número en español y sus dígitos (`25` → «veinticinco, dos, cinco»).
-4. Deshacer / reiniciar / voz on|off. Persistencia en `localStorage`.
-5. Los cartones siguen siendo los de papel.
+4. Deshacer / reiniciar / configurar. Persistencia en `localStorage`.
+
+### Sorteo (`/sorteo`)
+
+1. Configuras N ganadores, número mínimo y máximo.
+2. Sorteas ganadores únicos del rango.
+3. Persistencia en `localStorage`.
 
 ## Por qué no otras opciones
 
