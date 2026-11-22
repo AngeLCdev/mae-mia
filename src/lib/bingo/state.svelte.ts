@@ -10,6 +10,7 @@ type PersistedBingo = {
 	drawn: number[];
 	voiceEnabled: boolean;
 	announceDigits: boolean;
+	announceRhymes: boolean;
 	maxBalls: number;
 };
 
@@ -33,6 +34,7 @@ function loadPersisted(): PersistedBingo | null {
 			drawn: [...new Set(drawn)],
 			voiceEnabled: data.voiceEnabled !== false,
 			announceDigits: data.announceDigits !== false,
+			announceRhymes: data.announceRhymes === true,
 			maxBalls
 		};
 	} catch {
@@ -44,6 +46,7 @@ class BingoGame {
 	drawn = $state<number[]>([]);
 	voiceEnabled = $state(true);
 	announceDigits = $state(true);
+	announceRhymes = $state(false);
 	maxBalls = $state(BINGO_MAX);
 	#hydrated = false;
 
@@ -53,6 +56,7 @@ class BingoGame {
 			this.drawn = saved.drawn;
 			this.voiceEnabled = saved.voiceEnabled;
 			this.announceDigits = saved.announceDigits;
+			this.announceRhymes = saved.announceRhymes;
 			this.maxBalls = saved.maxBalls;
 		}
 	}
@@ -90,6 +94,7 @@ class BingoGame {
 				drawn: this.drawn,
 				voiceEnabled: this.voiceEnabled,
 				announceDigits: this.announceDigits,
+				announceRhymes: this.announceRhymes,
 				maxBalls: this.maxBalls
 			})
 		);
@@ -103,6 +108,7 @@ class BingoGame {
 		this.drawn = saved.drawn;
 		this.voiceEnabled = saved.voiceEnabled;
 		this.announceDigits = saved.announceDigits;
+		this.announceRhymes = saved.announceRhymes;
 		this.maxBalls = saved.maxBalls;
 	}
 
@@ -112,7 +118,10 @@ class BingoGame {
 		this.drawn = [...this.drawn, next];
 		this.#persist();
 		if (this.voiceEnabled) {
-			speakNumber(next, { includeDigits: this.announceDigits });
+			speakNumber(next, {
+				includeDigits: this.announceDigits,
+				includeRhyme: this.announceRhymes
+			});
 		}
 		return next;
 	}
@@ -138,6 +147,11 @@ class BingoGame {
 
 	setAnnounceDigits(enabled: boolean): void {
 		this.announceDigits = enabled;
+		this.#persist();
+	}
+
+	setAnnounceRhymes(enabled: boolean): void {
+		this.announceRhymes = enabled;
 		this.#persist();
 	}
 

@@ -1,3 +1,5 @@
+import { rhymeFor } from './rhymes';
+
 const DIGIT_WORDS = [
 	'cero',
 	'uno',
@@ -68,19 +70,34 @@ export function digitsToSpanish(n: number): string[] {
 		.map((d) => DIGIT_WORDS[Number(d)] ?? d);
 }
 
-/** Ej.: 25 → "veinticinco, dos, cinco" (si includeDigits). */
-export function announcePhrase(n: number, includeDigits = true): string {
-	if (!includeDigits) return numberToSpanish(n);
-	return [numberToSpanish(n), ...digitsToSpanish(n)].join(', ');
+/** Ej.: 25 → "Navidad, veinticinco, dos, cinco". */
+export function announcePhrase(
+	n: number,
+	options: { includeDigits?: boolean; includeRhyme?: boolean } = {}
+): string {
+	const { includeDigits = true, includeRhyme = false } = options;
+	const parts: string[] = [];
+	if (includeRhyme) {
+		const rhyme = rhymeFor(n);
+		if (rhyme) parts.push(rhyme);
+	}
+	parts.push(numberToSpanish(n));
+	if (includeDigits) parts.push(...digitsToSpanish(n));
+	return parts.join(', ');
 }
 
-export function speakNumber(n: number, options: { includeDigits?: boolean; lang?: string } = {}): void {
+export function speakNumber(
+	n: number,
+	options: { includeDigits?: boolean; includeRhyme?: boolean; lang?: string } = {}
+): void {
 	if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
-	const { includeDigits = true, lang = 'es-ES' } = options;
+	const { includeDigits = true, includeRhyme = false, lang = 'es-ES' } = options;
 	window.speechSynthesis.cancel();
 
-	const utterance = new SpeechSynthesisUtterance(announcePhrase(n, includeDigits));
+	const utterance = new SpeechSynthesisUtterance(
+		announcePhrase(n, { includeDigits, includeRhyme })
+	);
 	utterance.lang = lang;
 	utterance.rate = 0.95;
 
