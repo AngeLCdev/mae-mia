@@ -1,21 +1,17 @@
 # mae-mia
 
-App personal y familiar para juegos sencillos (bingo), sorteos, amigo invisible y más. Pensada para usarse sobre todo en el móvil, compartiendo un enlace.
+Herramientas personales en el móvil. Empieza como **cantor de bolas del bingo** (cartones físicos); luego sorteos y más.
 
 ## Stack
 
-Decisión documentada en [`docs/STACK.md`](docs/STACK.md).
+Decisión en [`docs/STACK.md`](docs/STACK.md).
 
-Resumen:
-
-- **SvelteKit 2 + Svelte 5 + TypeScript** — app web completa
-- **Tailwind CSS** — UI móvil-first
-- **PWA** — instalable desde el navegador
-- **Drizzle + SQLite/Turso** — datos
-- **Better Auth** — acceso por invitación / magic link
-- **WebSockets o SSE** — salas en tiempo real
-- **Cloudflare o Vercel** — despliegue
+- **SvelteKit 2 + Svelte 5 + TypeScript** (estático)
+- **Tailwind CSS**
+- **PWA** instalable / offline
+- Estado en el dispositivo (`localStorage`)
+- **Sin** base de datos, auth ni tiempo real
 
 ## Estado
 
-Elección de stack hecha. Siguiente paso: scaffold del proyecto y primera actividad (bingo).
+Stack simplificado tras acotar el uso. Siguiente: scaffold y pantalla del cantor de bingo.

@@ -1,47 +1,38 @@
 # Decisión de stack — mae-mia
 
-App personal/familiar (juegos sencillos tipo bingo, sorteos, amigo invisible). Uso principal en móvil. Se irá ampliando con el tiempo.
+Herramientas personales/familiares en el móvil. El primer uso real: **sustituir la máquina de bolas del bingo** (los cartones son físicos). Más adelante: sorteos y otras utilidades. Tú la usas; no hace falta cuentas ni salas online.
 
 ## Decisión
 
-**Web app móvil-first (PWA) con SvelteKit**, no app nativa.
+**App web estática (PWA), 100 % en el cliente.** Sin base de datos, sin login y sin tiempo real.
 
 | Capa | Elección | Por qué |
 | --- | --- | --- |
-| Framework | **SvelteKit 2 + Svelte 5 + TypeScript** | UI reactiva ligera, buen DX, menos JS en el móvil, rutas y formularios incluidos |
-| Estilos | **Tailwind CSS** | Layout táctil rápido, responsive sin diseño system pesado |
-| Instalable | **PWA** (`@vite-pwa/sveltekit`) | “Añadir a inicio” en el móvil, sin App Store |
-| Datos | **Drizzle ORM + SQLite (Turso/libSQL en prod)** | Esquema tipado, barato, suficiente para salas y partidas |
-| Auth | **Better Auth** (magic link / código de invitación) | Familia y amigos sin OAuth complejo al inicio |
-| Tiempo real | **WebSockets / SSE en salas** (p. ej. PartyKit o Durable Objects) | Bingo y sorteos en vivo sin polling |
-| Despliegue | **Cloudflare** (Pages + Workers) o **Vercel** | Gratis/barato, HTTPS, dominio compartible por enlace |
+| Framework | **SvelteKit 2 + Svelte 5 + TypeScript** (`adapter-static`) | UI reactiva ligera, rutas para ir añadiendo juegos, se publica como estático |
+| Estilos | **Tailwind CSS** | Pantallas táctiles rápidas en móvil |
+| Instalable | **PWA** (`@vite-pwa/sveltekit`) | Abrir desde el inicio del móvil, offline |
+| Estado | **Memoria + `localStorage`** | Partida actual y última bola; nada que sincronizar |
+| Datos / Auth / Live | **No** | No hay servidores de partida ni usuarios |
+| Despliegue | **Estático** (Cloudflare Pages, GitHub Pages o Vercel) | Un enlace o PWA instalada |
+
+## Qué hace el bingo (v1)
+
+1. Sacas bolas al azar (1–90 o el rango que elijas).
+2. Ves la bola actual, el historial y el tablero de números salidos.
+3. Puedes deshacer / reiniciar.
+4. Los cartones siguen siendo los de papel.
 
 ## Por qué no otras opciones
 
 | Opción | Motivo de descarte (ahora) |
 | --- | --- |
-| React Native / Flutter | Overhead de stores, builds y dos plataformas para juegos web sencillos |
-| Next.js | Más ecosistema, pero más peso; SvelteKit encaja mejor en UI interactiva ligera |
-| Solo SPA (Vite sin Kit) | Pierdes SSR, formularios y API en el mismo proyecto |
-| Supabase “todo en uno” | Válido como alternativa; preferimos control del esquema y no atarnos aún al BaaS |
+| Backend, DB, Auth, WebSockets | No hay multijugador online ni cuentas |
+| React Native / Flutter | Overkill para un cantor de bolas en el móvil |
+| Next.js | Más peso del necesario para una app estática |
+| SPA Vite sin Kit | Válida; Kit + `adapter-static` facilita más pantallas (sorteo, etc.) sin cambiar el modelo |
 
-## Forma de la app
+## Criterios para ampliar más adelante
 
-1. Enlace o código de sala → entrar desde el móvil.
-2. Cada “actividad” (bingo, sorteo, amigo invisible) es un módulo.
-3. Estado de partida compartido en tiempo real entre participantes.
-4. PWA para volver a abrir sin teclear la URL.
-
-## Primeros entregables sugeridos
-
-1. Scaffold SvelteKit + TypeScript + Tailwind + PWA.
-2. Modelo de datos: usuarios/invitados, salas, actividades.
-3. Primera actividad: bingo (sala + cartones + cantor).
-4. Auth mínima por invitación.
-5. Despliegue a un entorno preview.
-
-## Criterios para cambiar de decisión
-
-- Si hace falta app nativa (notificaciones push avanzadas, offline total de partidas): valorar Capacitor encima de la misma web.
-- Si el tiempo real se complica en el host elegido: PartyKit o Durable Objects como capa dedicada de salas.
-- Si la familia prefiere login con Google/Apple: añadir providers en Better Auth sin cambiar el resto.
+- Si un día hace falta compartir pantalla en varios móviles a la vez → valorar proyección / enlace de solo lectura, no “salas” de juego.
+- Si amigo invisible necesita listas persistentes entre dispositivos → entonces sí un backend mínimo.
+- Si quieres la app fuera del navegador con más integración del sistema → Capacitor encima de la misma web.
