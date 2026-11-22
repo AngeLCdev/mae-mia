@@ -112,7 +112,7 @@
 	.draw {
 		width: 100%;
 		border: none;
-		border-radius: 9999px;
+		border-radius: 1rem;
 		padding: 1.05rem 1.5rem;
 		font-family: var(--font-display);
 		font-weight: 800;
@@ -171,7 +171,7 @@
 		border: 2px solid var(--color-teal);
 		background: transparent;
 		color: var(--color-teal);
-		border-radius: 9999px;
+		border-radius: 0.75rem;
 		padding: 0.55rem 1rem;
 		font-family: var(--font-body);
 		font-weight: 700;

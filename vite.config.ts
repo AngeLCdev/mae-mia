@@ -23,7 +23,7 @@ export default defineConfig({
 					short_name: 'Bingo',
 					description: 'Cantor de bolas del bingo (1–90)',
 					theme_color: '#0f3d3e',
-					background_color: '#f3efe6',
+					background_color: '#e7eef1',
 					display: 'standalone',
 					lang: 'es',
 					start_url: '/',
