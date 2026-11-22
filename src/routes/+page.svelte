@@ -1,8 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Board from '#lib/bingo/Board.svelte';
+	import ConfigPanel from '#lib/bingo/ConfigPanel.svelte';
 	import LastBalls from '#lib/bingo/LastBalls.svelte';
 	import { bingo } from '#lib/bingo/state.svelte';
+
+	let configOpen = $state(false);
 
 	onMount(() => bingo.hydrate());
 
@@ -14,10 +17,17 @@
 </script>
 
 <main class="page">
-	<header class="hero">
-		<p class="brand">mae-mia</p>
-		<p class="subtitle">Cantor de bingo</p>
+	<header class="top">
+		<div class="titles">
+			<p class="brand">mae-mia</p>
+			<p class="subtitle">Cantor de bingo</p>
+		</div>
+		<button type="button" class="text-btn config" onclick={() => (configOpen = true)}>
+			Configurar
+		</button>
+	</header>
 
+	<section class="hero">
 		<LastBalls balls={bingo.lastThree} />
 
 		<div class="cta">
@@ -37,22 +47,14 @@
 		</div>
 
 		<div class="controls" role="group" aria-label="Controles secundarios">
-			<button type="button" class="ghost" onclick={() => bingo.undo()} disabled={bingo.count === 0}>
+			<button type="button" class="text-btn" onclick={() => bingo.undo()} disabled={bingo.count === 0}>
 				Deshacer
 			</button>
-			<button type="button" class="ghost" onclick={confirmReset} disabled={bingo.count === 0}>
+			<button type="button" class="text-btn" onclick={confirmReset} disabled={bingo.count === 0}>
 				Reiniciar
 			</button>
-			<button
-				type="button"
-				class={['ghost', bingo.voiceEnabled && 'on']}
-				onclick={() => bingo.toggleVoice()}
-				aria-pressed={bingo.voiceEnabled}
-			>
-				Voz {bingo.voiceEnabled ? 'on' : 'off'}
-			</button>
 		</div>
-	</header>
+	</section>
 
 	<section class="board-section">
 		<h2 class="board-title">Tablero</h2>
@@ -60,14 +62,49 @@
 	</section>
 </main>
 
+<ConfigPanel bind:open={configOpen} />
+
 <style>
 	.page {
 		max-width: 42rem;
 		margin: 0 auto;
-		padding: 1.25rem 1rem 2.5rem;
+		padding: 1rem 1rem 2.5rem;
 		display: flex;
 		flex-direction: column;
-		gap: 2rem;
+		gap: 1.75rem;
+	}
+
+	.top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.titles {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.brand {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-optical-sizing: auto;
+		font-size: clamp(2.1rem, 10vw, 3.25rem);
+		line-height: 0.95;
+		letter-spacing: -0.03em;
+		color: var(--color-teal);
+	}
+
+	.subtitle {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: clamp(0.95rem, 3vw, 1.1rem);
+		font-weight: 600;
+		color: var(--color-ink-muted);
+		letter-spacing: 0.04em;
 	}
 
 	.hero {
@@ -76,28 +113,8 @@
 		align-items: center;
 		text-align: center;
 		gap: 1.15rem;
-		min-height: min(100dvh - 2.5rem, 36rem);
+		min-height: min(70dvh, 28rem);
 		justify-content: center;
-	}
-
-	.brand {
-		margin: 0;
-		font-family: var(--font-display);
-		font-weight: 800;
-		font-optical-sizing: auto;
-		font-size: clamp(2.75rem, 14vw, 4.25rem);
-		line-height: 0.95;
-		letter-spacing: -0.03em;
-		color: var(--color-teal);
-	}
-
-	.subtitle {
-		margin: -0.55rem 0 0;
-		font-family: var(--font-body);
-		font-size: clamp(1rem, 3.5vw, 1.2rem);
-		font-weight: 600;
-		color: var(--color-ink-muted);
-		letter-spacing: 0.04em;
 	}
 
 	.cta {
@@ -120,9 +137,7 @@
 		letter-spacing: -0.01em;
 		color: var(--color-cream);
 		background: linear-gradient(165deg, var(--color-coral) 0%, var(--color-coral-deep) 100%);
-		box-shadow:
-			0 10px 28px rgb(232 93 76 / 0.35),
-			inset 0 1px 0 rgb(255 255 255 / 0.25);
+		box-shadow: 0 8px 22px rgb(232 93 76 / 0.28);
 		transition:
 			transform 0.18s var(--ease-out),
 			box-shadow 0.18s var(--ease-out),
@@ -130,14 +145,12 @@
 	}
 
 	.draw:hover:not(:disabled) {
-		transform: translateY(-2px) scale(1.02);
-		box-shadow:
-			0 14px 32px rgb(232 93 76 / 0.42),
-			inset 0 1px 0 rgb(255 255 255 / 0.28);
+		transform: translateY(-2px);
+		box-shadow: 0 12px 28px rgb(232 93 76 / 0.34);
 	}
 
 	.draw:active:not(:disabled) {
-		transform: translateY(1px) scale(0.99);
+		transform: translateY(1px);
 	}
 
 	.draw:disabled {
@@ -164,57 +177,53 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.5rem;
+		gap: 0.25rem 1rem;
 	}
 
-	.ghost {
-		border: 2px solid var(--color-teal);
+	.text-btn {
+		border: none;
 		background: transparent;
 		color: var(--color-teal);
-		border-radius: 0.75rem;
-		padding: 0.55rem 1rem;
+		border-radius: 0.5rem;
+		padding: 0.45rem 0.35rem;
 		font-family: var(--font-body);
 		font-weight: 700;
 		font-size: 0.95rem;
-		transition:
-			background-color 0.18s var(--ease-out),
-			color 0.18s var(--ease-out),
-			opacity 0.18s;
+		transition: opacity 0.15s var(--ease-out), color 0.15s var(--ease-out);
 	}
 
-	.ghost:hover:not(:disabled) {
-		background: var(--color-teal);
-		color: var(--color-paper);
+	.text-btn:hover:not(:disabled) {
+		color: var(--color-coral-deep);
 	}
 
-	.ghost:disabled {
-		opacity: 0.4;
+	.text-btn:disabled {
+		opacity: 0.35;
 	}
 
-	.ghost.on {
-		background: var(--color-teal);
-		color: var(--color-paper);
+	.config {
+		flex-shrink: 0;
+		margin-top: 0.35rem;
 	}
 
 	.board-section {
 		display: flex;
 		flex-direction: column;
-		gap: 0.75rem;
+		gap: 0.65rem;
 	}
 
 	.board-title {
 		margin: 0;
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: 1.15rem;
+		font-size: 1.05rem;
 		color: var(--color-teal);
 		letter-spacing: -0.01em;
 	}
 
 	@media (min-width: 640px) {
 		.page {
-			padding: 1.75rem 1.5rem 3rem;
-			gap: 2.5rem;
+			padding: 1.5rem 1.5rem 3rem;
+			gap: 2.25rem;
 		}
 
 		.hero {

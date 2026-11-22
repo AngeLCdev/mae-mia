@@ -68,24 +68,25 @@ export function digitsToSpanish(n: number): string[] {
 		.map((d) => DIGIT_WORDS[Number(d)] ?? d);
 }
 
-/** Ej.: 25 → "veinticinco, dos, cinco" */
-export function announcePhrase(n: number): string {
+/** Ej.: 25 → "veinticinco, dos, cinco" (si includeDigits). */
+export function announcePhrase(n: number, includeDigits = true): string {
+	if (!includeDigits) return numberToSpanish(n);
 	return [numberToSpanish(n), ...digitsToSpanish(n)].join(', ');
 }
 
-export function speakNumber(n: number, lang = 'es-ES'): void {
+export function speakNumber(n: number, options: { includeDigits?: boolean; lang?: string } = {}): void {
 	if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
+	const { includeDigits = true, lang = 'es-ES' } = options;
 	window.speechSynthesis.cancel();
 
-	const utterance = new SpeechSynthesisUtterance(announcePhrase(n));
+	const utterance = new SpeechSynthesisUtterance(announcePhrase(n, includeDigits));
 	utterance.lang = lang;
 	utterance.rate = 0.95;
 
 	const voices = window.speechSynthesis.getVoices();
 	const spanish =
-		voices.find((v) => v.lang === 'es-ES') ??
-		voices.find((v) => v.lang.startsWith('es'));
+		voices.find((v) => v.lang === 'es-ES') ?? voices.find((v) => v.lang.startsWith('es'));
 	if (spanish) utterance.voice = spanish;
 
 	window.speechSynthesis.speak(utterance);

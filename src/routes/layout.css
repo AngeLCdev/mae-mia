@@ -37,16 +37,8 @@ body {
 	color: var(--color-ink);
 	background-color: var(--color-paper);
 	background-image:
-		radial-gradient(ellipse 120% 80% at 10% -10%, rgb(232 93 76 / 0.12), transparent 50%),
-		radial-gradient(ellipse 90% 70% at 100% 0%, rgb(15 61 62 / 0.14), transparent 45%),
-		radial-gradient(ellipse 60% 50% at 50% 100%, rgb(26 85 86 / 0.08), transparent 55%),
-		repeating-linear-gradient(
-			-12deg,
-			transparent,
-			transparent 11px,
-			rgb(15 61 62 / 0.03) 11px,
-			rgb(15 61 62 / 0.03) 12px
-		);
+		radial-gradient(ellipse 110% 70% at 8% -8%, rgb(226 75 59 / 0.08), transparent 52%),
+		radial-gradient(ellipse 80% 60% at 100% 0%, rgb(15 61 62 / 0.09), transparent 48%);
 	background-attachment: fixed;
 	line-height: 1.45;
 	-webkit-font-smoothing: antialiased;
