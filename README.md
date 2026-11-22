@@ -32,4 +32,4 @@ La carpeta de salida es **`build`** (no `public`). En Vercel ya está definido e
 
 - **Bingo** (`/bingo`): bolsa 1–90, últimas 3 bolas, tablero, voz en español
 - **Sorteo** (`/sorteo`): N ganadores entre un mínimo y un máximo
-- **Americanos** (`/americanos`): pádel por parejas, calendario, resultados y clasificación oculta
+- **Americanos** (`/americanos`): pádel por parejas, calendario, resultados, clasificación oculta y PDF al final

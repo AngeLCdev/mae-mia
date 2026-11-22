@@ -24,6 +24,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^22",
+		"@types/pdfmake": "^0.3.3",
 		"@vite-pwa/sveltekit": "^2.0.4",
 		"eslint": "^10.15.0",
 		"eslint-config-prettier": "^10.1.8",
@@ -39,5 +40,8 @@
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
 		"vite": "^8.3.8"
+	},
+	"dependencies": {
+		"pdfmake": "^0.3.15"
 	}
 }
