@@ -1,17 +1,54 @@
-# mae-mia
+# sv
 
-Herramientas personales en el móvil. Empieza como **cantor de bolas del bingo** (cartones físicos); luego sorteos y más.
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-## Stack
+## Creating a project
 
-Decisión en [`docs/STACK.md`](docs/STACK.md).
+If you're seeing this, you've probably already done this step. Congrats!
 
-- **SvelteKit 2 + Svelte 5 + TypeScript** (estático)
-- **Tailwind CSS**
-- **PWA** instalable / offline
-- Estado en el dispositivo (`localStorage`)
-- **Sin** base de datos, auth ni tiempo real
+```sh
+# create a new project
+npx sv create my-app
+```
 
-## Estado
+To recreate this project with the same configuration:
 
-Stack simplificado tras acotar el uso. Siguiente: scaffold y pantalla del cantor de bingo.
+```sh
+# recreate this project
+npx sv@1.7.0 create --template minimal --types ts --add tailwindcss="plugins:none" sveltekit-adapter="adapter:static" prettier eslint --install npm /tmp/mae-mia
+```
+
+## Adding features
+
+Add features to your project with `sv add`:
+
+```sh
+npx sv add
+```
+
+For example, to add Tailwind CSS:
+
+```sh
+npx sv add tailwindcss
+```
+
+## Developing
+
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+
+```sh
+npm run dev
+
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
+```
+
+## Building
+
+To create a production version of your app:
+
+```sh
+npm run build
+```
+
+You can preview the production build with `npm run preview`.
