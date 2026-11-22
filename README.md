@@ -26,6 +26,8 @@ npm run build
 npm run preview
 ```
 
+La carpeta de salida es **`build`** (no `public`). En Vercel ya está definido en [`vercel.json`](vercel.json). Si el proyecto se creó a mano, en Settings → Build & Development pon **Output Directory** = `build` (o Framework Preset = Other y deja que lea el `vercel.json`).
+
 ## Bingo (v1)
 
 - Bolsa **1–90**
