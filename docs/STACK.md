@@ -33,9 +33,9 @@ Herramientas personales/familiares en el móvil. El primer uso real: **sustituir
 ### Americanos de pádel (`/americanos`) — por parejas
 
 1. Añades parejas (par o impar; si es impar, una descansa por jornada).
-2. Defines tiempo total y se reparte entre jornadas.
-3. Calendario todos contra todos; se guardan resultados por juegos.
-4. Clasificación por puntos (3/1/0) o por juegos; permanece oculta hasta revelar.
+2. Defines tiempo total; se muestra la duración de cada partido (tiempo ÷ jornadas).
+3. Calendario todos contra todos, jornadas de una en una; resultados por juegos.
+4. Configuración pasa al engranaje tras generar; clasificación oculta hasta revelar.
 
 ## Por qué no otras opciones
 
