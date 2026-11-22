@@ -17,12 +17,12 @@
 		rel="stylesheet"
 	/>
 	<link rel="icon" href={favicon} />
-	<meta name="description" content="mae-mia — Cantor de bolas del bingo (1–90)" />
+	<meta name="description" content="mae-mia — Bingo, sorteos y más para casa" />
 	<meta name="theme-color" content="#0f3d3e" />
 	<meta name="apple-mobile-web-app-capable" content="yes" />
 	<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 	<meta name="apple-mobile-web-app-title" content="mae-mia" />
-	<title>mae-mia · Cantor de bingo</title>
+	<title>mae-mia</title>
 	{#if webManifestLink}
 		{@html webManifestLink}
 	{/if}
